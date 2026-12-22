@@ -15,7 +15,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Production Stage
-FROM node:20-alpine
+FROM node:20-alpine AS production
 
 # Set working directory
 WORKDIR /app
