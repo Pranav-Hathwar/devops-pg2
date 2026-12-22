@@ -6,11 +6,12 @@ elif [ "$(basename "$PWD")" != "devops-pg2" ]; then
   [ -d devops-pg2 ] || git clone https://github.com/Pranav-Hathwar/devops-pg2.git
   cd devops-pg2
 fi
-docker build -t devops-pg2 .
+docker build -t program-2 .
+docker images
 docker rm -f devops-pg2 >/dev/null 2>&1 || true
 port=3000
 while ss -ltn | grep -q ":$port "; do port=$((port+1)); done
-docker run -d --name devops-pg2 -p "$port:3000" devops-pg2
+docker run -d --name devops-pg2 -p "$port:3000" program-2
 docker ps --filter name=devops-pg2
 echo
 curl -sS --retry 20 --retry-delay 1 --retry-all-errors "http://localhost:$port" 2>/dev/null
